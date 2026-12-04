@@ -24,6 +24,7 @@ import { initialisation } from '#~/lib/initialisation.js'
 import { security } from '#~/lib/security.js'
 import { File } from '#~/model/File/index.js'
 
+import { attachDownloadsUpgrade } from './routes/downloads.js'
 import index from './routes/index.js'
 
 const app = express()
@@ -55,6 +56,8 @@ app.use('/signed/:timestamp/:n/:signature', security(), main)
 app.use('/', security(), main)
 
 const server = initialise(app)
+// Attach after initialise(app) so socket.io sees the original /downloads prefix and ignores it
+attachDownloadsUpgrade(server)
 server.listen(config.port, () => {
   console.log(`Server listening on http://localhost:${config.port}`)
 })

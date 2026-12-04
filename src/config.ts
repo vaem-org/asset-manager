@@ -74,4 +74,5 @@ export const config = {
   cdn: cdnUrl ? createCDN(new URL(cdnUrl)) : null,
 
   uploadQueue: null as UploadQueue | null,
+  downloadsApi: process.env.DOWNLOADS_API,
 }

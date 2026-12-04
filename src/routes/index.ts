@@ -18,6 +18,7 @@
 
 import type { Router } from 'express'
 import { useRouter } from '#~/lib/express-helpers.js'
+import { config } from '#~/config.js'
 
 import assetsJson from './assets.json.js'
 import me from './me.js'
@@ -27,6 +28,7 @@ import publicRouter from './public/index.js'
 import files from './files/index.js'
 import assets from './assets/index.js'
 import model from './[model]/index.js'
+import downloads from './downloads.js'
 
 export default (router: Router) => {
   assetsJson(router)
@@ -36,5 +38,8 @@ export default (router: Router) => {
   useRouter(router, '/public', publicRouter)
   useRouter(router, '/files', files)
   useRouter(router, '/assets', assets)
+  if (config.downloadsApi) {
+    useRouter(router, '/downloads', downloads)
+  }
   useRouter(router, '/:model', model)
 }
