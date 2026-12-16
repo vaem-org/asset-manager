@@ -20,6 +20,7 @@ import cors from 'cors'
 import express, { json, Router } from 'express'
 import { config } from '#~/config.js'
 import { initialise } from '#~/lib/encoders.socket.io.js'
+import type { CustomRequest } from '#~/lib/express-helpers.js'
 import { initialisation } from '#~/lib/initialisation.js'
 import { security } from '#~/lib/security.js'
 import { File } from '#~/model/File/index.js'
@@ -44,7 +45,11 @@ app.set('trust proxy', true)
 
 app.get('/_alive', (req, res) => res.end('alive'))
 
-app.use(json())
+app.use(json({
+  verify: (req, _res, buf) => {
+    (req as CustomRequest).rawBody = buf
+  },
+}))
 
 const main = Router({
   mergeParams: true,

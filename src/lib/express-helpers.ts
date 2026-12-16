@@ -26,6 +26,7 @@ import type { Token } from '#~/types/Token.js'
 export interface CustomRequest extends Request {
   token?: Token
   model?: Model<unknown>
+  rawBody?: Buffer
 }
 
 /**

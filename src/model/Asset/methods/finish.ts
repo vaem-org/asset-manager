@@ -24,7 +24,7 @@ export default (schema: AssetSchema) => {
   /**
    * Finish an asset
    */
-  schema.methods.finish = async function (): Promise<void> {
+  schema.methods.finish = async function (assignSubtitles?: boolean): Promise<void> {
     await this.createMasterPlaylist()
     this.state = 'processed'
     await this.save()
@@ -37,6 +37,11 @@ export default (schema: AssetSchema) => {
       }).catch((e) => {
         console.warn(`Unable to post webhook message: ${e.toString()}`)
       })
+    }
+
+    // find matching subtitles and set them
+    if (assignSubtitles) {
+      await this.autoAssignSubtitles()
     }
   }
 }

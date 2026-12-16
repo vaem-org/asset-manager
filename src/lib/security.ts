@@ -57,7 +57,12 @@ const client = config.auth?.provider === 'google' && new OAuth2Client({
  */
 export function security() {
   return wrapper(async (req, res, next) => {
-    if (config.skipAuth || req.url.startsWith('/auth') || req.url.startsWith('/public')) {
+    if (
+      config.skipAuth
+      || req.url.startsWith('/auth')
+      || req.url.startsWith('/public')
+      || (req.path === '/files/webhook' && config.webhooks.secret)
+    ) {
       return next()
     }
 

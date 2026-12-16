@@ -20,7 +20,9 @@ import type { Router } from 'express'
 import { useRouter } from '#~/lib/express-helpers.js'
 
 import id from './[id]/index.js'
+import webhook from './webhook.js'
 
 export default (router: Router) => {
+  useRouter(router, '/webhook', webhook)
   useRouter(router, '/:id', id)
 }

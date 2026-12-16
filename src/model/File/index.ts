@@ -32,6 +32,7 @@ export interface IFile extends ITimestamps {
   size: number
   type: 'unknown' | 'video' | 'subtitle'
   sourceSize: number
+  uploadComplete: boolean
 }
 
 export interface IFileVirtuals {
@@ -59,6 +60,7 @@ const schema = new Schema<IFile, FileModelType, object, object, IFileVirtuals>({
     type: Number,
     default: 0,
   },
+  uploadComplete: Boolean,
 }, {
   timestamps: true,
 })

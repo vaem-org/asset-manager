@@ -60,6 +60,7 @@ export const config = {
   webhooks: {
     finished: process.env.WEBHOOK_FINISHED,
     saved: process.env.WEBHOOK_SAVED,
+    secret: process.env.WEBHOOK_SECRET,
   },
 
   bunny: {

@@ -130,7 +130,7 @@ async function done(connection: Socket, { job: id }: DoneEvent) {
     await job.save()
 
     if (!config.uploadQueue) {
-      await job.asset?.finish?.()
+      await job.asset?.finish?.(true)
     }
   }
   finally {
@@ -157,7 +157,7 @@ async function uploaded(file: string) {
     const [assetId, variant] = basename(file).split('.')
     const asset = mongoose.Types.ObjectId.isValid(assetId) && await Asset.findById(assetId)
     if (asset) {
-      const finished = await asset.setUploadedVariant(variant)
+      const finished = await asset.setUploadedVariant(variant, true)
       if (finished) {
         console.log(`Finished asset ${assetId}`)
         setTimeout(() => {

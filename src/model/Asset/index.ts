@@ -55,13 +55,14 @@ export interface IAsset extends ITimestamps {
 
 type IAssetMethods = {
   createMasterPlaylist(): Promise<void>
-  finish(): Promise<void>
+  finish(assignSubtitles?: boolean): Promise<void>
   getUrl(variant: string | null): string
   removeFiles(): void
   setSubtitle(language: string, source: string): Promise<void>
-  setUploadedVariant(variant: string): Promise<boolean>
+  setUploadedVariant(variant: string, assignSubtitles?: boolean): Promise<boolean>
   verify(): Promise<boolean>
   verifySubtitles(): Promise<boolean>
+  autoAssignSubtitles(): Promise<void>
 }
 
 type IAssetVirtuals = {

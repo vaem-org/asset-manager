@@ -22,7 +22,7 @@ export default (schema: AssetSchema) => {
   /**
    * Set variant as uploaded
    */
-  schema.methods.setUploadedVariant = async function (variant: string): Promise<boolean> {
+  schema.methods.setUploadedVariant = async function (variant: string, assignSubtitles?: boolean): Promise<boolean> {
     this.uploadedVariants = [...new Set([
       ...this.uploadedVariants,
       variant,
@@ -33,7 +33,7 @@ export default (schema: AssetSchema) => {
     const complete = this.variants.every(variant => this.uploadedVariants.includes(variant))
     if (complete) {
       setTimeout(() => {
-        this.finish()
+        this.finish(assignSubtitles)
           .catch((e: Error) => {
             console.error(e)
           })
