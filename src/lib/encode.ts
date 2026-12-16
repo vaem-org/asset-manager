@@ -22,6 +22,7 @@ import { ffprobe, getAudio, getFramerate } from '#~/lib/ffmpeg.js'
 import { Job } from '#~/model/Job/index.js'
 import profiles from '#~/lib/profiles.js'
 import { config } from '#~/config.js'
+import { filenameToTitle } from '#~/lib/automation.js'
 
 /**
  * Create an asset and accompanying job
@@ -39,7 +40,7 @@ export async function encode(
     deleted: { $ne: true },
   }) ?? new Asset({
     file,
-    title: basename(path).replace(/\.[^.]+$/, ''),
+    title: filenameToTitle(path),
     ffprobe: await ffprobe(path),
   })
 
