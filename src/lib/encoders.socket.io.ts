@@ -68,12 +68,10 @@ async function ready(connection: Socket) {
       deleted: {
         $ne: true,
       },
-    })
+    }).populate<{ asset: AssetDocument }>('asset')
 
     if (job) {
-      console.log(`Sending job for asset ${job.asset} to encoder`)
-
-      const output = `${config.root}/var/output/${job.asset}`
+      const output = `${config.root}/var/output/${job.asset._id}`
       await mkdir(output, {
         recursive: true,
       })
@@ -93,6 +91,8 @@ async function ready(connection: Socket) {
 
       job.state = response ? 'encoding' : 'new'
       await job.save()
+      job.asset.state = 'processing'
+      await job.asset.save()
     }
   }
   catch (e) {
