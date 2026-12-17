@@ -41,9 +41,9 @@ const DISTRIBUTOR_PREFIX_RE = new RegExp(
   'i',
 )
 
-const TRAILER_RE = /(?:^|[_\-\s.|(\[])(?:TRA|TLR|TRL|TR|trailer)(?:$|[_\-\s.|)\]])/i
-const TEASER_RE = /(?:^|[_\-\s.|(\[])teaser(?:$|[_\-\s.|)\]])/i
-const CLIP_RE = /(?:^|[_\-\s.|(\[])clip(?:$|[_\-\s.|)\]])/i
+const TRAILER_RE = /(?:^|[_\-\s.|([])(?:TRA|TLR|TRL|TR|trailer)(?:$|[_\-\s.|)\]])/i
+const TEASER_RE = /(?:^|[_\-\s.|([])teaser(?:$|[_\-\s.|)\]])/i
+const CLIP_RE = /(?:^|[_\-\s.|([])clip(?:$|[_\-\s.|)\]])/i
 
 const CUT_TOKEN_CI_RE = new RegExp(
   '^(?:'

@@ -24,7 +24,7 @@ export default (schema: AssetSchema) => {
     const subtitles = await guessSubtitleFiles(this.file)
     for (const subtitle of subtitles) {
       if (subtitle.language) {
-        await this.setSubtitle(subtitle.language, subtitle.file.name)
+        await this.setSubtitle(subtitle.language, subtitle.file.path)
       }
     }
   }

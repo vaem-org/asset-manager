@@ -42,7 +42,7 @@ export async function convert(source: string, destination?: string): Promise<str
   }
   catch (e) {
     const axiosError = e instanceof AxiosError ? e : undefined
-    throw new Error(`Unable to convert subtitle: ${axiosError?.response?.data ?? e}`)
+    throw new Error(`Unable to convert subtitle: ${axiosError?.response?.data ?? e}`, { cause: e })
   }
 
   if (destination) {

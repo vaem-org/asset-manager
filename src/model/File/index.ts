@@ -39,7 +39,7 @@ export interface IFileVirtuals {
   path: string
 }
 
-export type FileDocument = Document<Types.ObjectId, object, IFile, IFileVirtuals> & IFile
+export type FileDocument = Document<Types.ObjectId, object, IFile, IFileVirtuals> & IFile & IFileVirtuals
 
 export type FileModelType = Model<IFile, object, object, IFileVirtuals> & {
   synchronise(): Promise<void>

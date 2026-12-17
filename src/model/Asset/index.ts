@@ -27,6 +27,7 @@ import verifySubtitles from './methods/verifySubtitles.js'
 import setSubtitle from './methods/setSubtitle.js'
 import getUrl from './methods/getUrl.js'
 import removeFiles from './methods/removeFiles.js'
+import autoAssignSubtitles from './methods/autoAssignSubtitles.js'
 
 import preSave from './pre/save.js'
 import postRemove from './post/remove.js'
@@ -136,5 +137,6 @@ verifySubtitles(schema)
 setSubtitle(schema)
 getUrl(schema)
 removeFiles(schema)
+autoAssignSubtitles(schema)
 
 export const Asset = model<IAsset, AssetModelType>('Asset', schema)
