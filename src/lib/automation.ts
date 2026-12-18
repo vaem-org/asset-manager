@@ -16,7 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { dirname } from 'node:path'
+import { dirname, extname } from 'node:path'
 import type { FileDocument, IFile } from '#~/model/File/index.js'
 import { File } from '#~/model/File/index.js'
 
@@ -795,9 +795,17 @@ export function guessSubtitleLanguage(filename: string): string | null {
   return null
 }
 
+const SUBTITLE_EXTENSION_PREFERENCE = ['.vtt', '.srt', '.pac', '.stl']
+
+function getSubtitleExtensionRank(filename: string): number {
+  const rank = SUBTITLE_EXTENSION_PREFERENCE.indexOf(extname(filename).toLowerCase())
+  return rank === -1 ? SUBTITLE_EXTENSION_PREFERENCE.length : rank
+}
+
 /**
  * Match candidate subtitle filenames that likely belong to the given video filename,
- * sorted from highest to lowest confidence, along with their guessed language.
+ * sorted from highest to lowest confidence (preferring vtt, srt, pac, stl on ties),
+ * along with their guessed language.
  */
 export function matchSubtitleFilenames(
   videoFilename: string,
@@ -814,7 +822,11 @@ export function matchSubtitleFilenames(
     }
   }
 
-  scored.sort((a, b) => b.score - a.score || a.file.localeCompare(b.file))
+  scored.sort((a, b) =>
+    b.score - a.score
+    || getSubtitleExtensionRank(a.file) - getSubtitleExtensionRank(b.file)
+    || a.file.localeCompare(b.file),
+  )
   return scored.map(({ file }) => ({
     language: guessSubtitleLanguage(file),
     file,
@@ -823,7 +835,8 @@ export function matchSubtitleFilenames(
 
 /**
  * Guess the subtitle files in the File collection that are linked to a video file,
- * sorted from highest to lowest confidence, along with their guessed language.
+ * sorted from highest to lowest confidence (preferring vtt, srt, pac, stl on ties),
+ * along with their guessed language.
  */
 export async function guessSubtitleFiles(
   videoFile: string | Pick<IFile, 'name'>,
@@ -842,7 +855,11 @@ export async function guessSubtitleFiles(
     }
   }
 
-  scored.sort((a, b) => b.score - a.score || a.file.name.localeCompare(b.file.name))
+  scored.sort((a, b) =>
+    b.score - a.score
+    || getSubtitleExtensionRank(a.file.name) - getSubtitleExtensionRank(b.file.name)
+    || a.file.name.localeCompare(b.file.name),
+  )
   return scored.map(({ file }) => ({
     language: guessSubtitleLanguage(file.name),
     file,
