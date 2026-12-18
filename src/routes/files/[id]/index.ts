@@ -25,6 +25,7 @@ import encode from './encode.js'
 import ffprobe from './ffprobe.js'
 import preview from './preview.js'
 import upload from './upload.js'
+import archive from './archive.js'
 
 export default (router: Router) => {
   assign(router)
@@ -34,4 +35,5 @@ export default (router: Router) => {
   ffprobe(router)
   preview(router)
   upload(router)
+  archive(router)
 }

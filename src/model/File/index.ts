@@ -19,6 +19,7 @@
 import type { Model, Document, Types } from 'mongoose'
 import { Schema, model } from 'mongoose'
 
+import archive from './methods/archive.js'
 import synchronise from './statics/synchronise.js'
 import postRemove from './post/deleteOne.js'
 import preSave from './pre/save.js'
@@ -26,6 +27,7 @@ import { config } from '#~/config.js'
 import type { ITimestamps } from '#~/types/ITimestamps.js'
 
 export const root = `${config.root}/var/files`
+export const archiveRoot = `${config.root}/var/archive`
 
 export interface IFile extends ITimestamps {
   name: string
@@ -37,15 +39,20 @@ export interface IFile extends ITimestamps {
 
 export interface IFileVirtuals {
   path: string
+  archivePath: string
 }
 
-export type FileDocument = Document<Types.ObjectId, object, IFile, IFileVirtuals> & IFile & IFileVirtuals
+type IFileMethods = {
+  archive: () => Promise<void>
+}
 
-export type FileModelType = Model<IFile, object, object, IFileVirtuals> & {
+export type FileDocument = Document<Types.ObjectId, object, IFile, IFileVirtuals> & IFile & IFileVirtuals & IFileMethods
+
+export type FileModelType = Model<IFile, object, IFileMethods, IFileVirtuals> & {
   synchronise(): Promise<void>
 }
 
-const schema = new Schema<IFile, FileModelType, object, object, IFileVirtuals>({
+const schema = new Schema<IFile, FileModelType, IFileMethods, object, IFileVirtuals>({
   name: String,
   size: {
     type: Number,
@@ -71,7 +78,12 @@ schema.virtual('path').get(function () {
   return `${root}/${this.name}`
 })
 
+schema.virtual('archivePath').get(function () {
+  return `${archiveRoot}/${this.name}`
+})
+
 synchronise(schema, root)
+archive(schema)
 postRemove(schema)
 preSave(schema)
 
