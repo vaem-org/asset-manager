@@ -76,4 +76,8 @@ export const config = {
 
   uploadQueue: null as UploadQueue | null,
   downloadsApi: process.env.DOWNLOADS_API,
+  paths: {
+    source: process.env.SOURCE_PATH ?? `${root}/var/files`,
+    archive: process.env.ARCHIVE_PATH ?? `${root}/var/archive`,
+  },
 }

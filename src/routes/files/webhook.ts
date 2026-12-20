@@ -23,7 +23,7 @@ import type { Router } from 'express'
 import { config } from '#~/config.js'
 import { api } from '#~/lib/express-helpers.js'
 import { HttpError } from '#~/lib/HttpError.js'
-import { File, root } from '#~/model/File/index.js'
+import { File } from '#~/model/File/index.js'
 
 interface FileserverWebhookPayload {
   event: 'connect' | 'disconnect' | 'upload'
@@ -71,8 +71,8 @@ export default (router: Router) => {
       throw new HttpError(400, 'Missing file path')
     }
 
-    const resolved = resolve(root, payload.path.replace(/^\/+/, ''))
-    const name = relative(root, resolved).split(sep).join('/')
+    const resolved = resolve(config.paths.source, payload.path.replace(/^\/+/, ''))
+    const name = relative(config.paths.source, resolved).split(sep).join('/')
     if (!name || name.startsWith('..') || isAbsolute(name)) {
       throw new HttpError(400, 'Invalid file path')
     }

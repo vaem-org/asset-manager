@@ -26,9 +26,6 @@ import preSave from './pre/save.js'
 import { config } from '#~/config.js'
 import type { ITimestamps } from '#~/types/ITimestamps.js'
 
-export const root = `${config.root}/var/files`
-export const archiveRoot = `${config.root}/var/archive`
-
 export interface IFile extends ITimestamps {
   name: string
   size: number
@@ -75,14 +72,14 @@ const schema = new Schema<IFile, FileModelType, IFileMethods, object, IFileVirtu
 export type FileSchema = typeof schema
 
 schema.virtual('path').get(function () {
-  return `${root}/${this.name}`
+  return `${config.paths.source}/${this.name}`
 })
 
 schema.virtual('archivePath').get(function () {
-  return `${archiveRoot}/${this.name}`
+  return `${config.paths.archive}/${this.name}`
 })
 
-synchronise(schema, root)
+synchronise(schema, config.paths.source)
 archive(schema)
 postRemove(schema)
 preSave(schema)
