@@ -45,7 +45,7 @@ export default (router: Router) => {
   router.post('/preview', api(async ({ params: { id }, body: { audio, ss } }) => {
     const item = await getDocument(File, id)
 
-    const source = `${config.root}/var/files/${item.name}`
+    const source = `${config.paths.source}/${item.name}`
 
     const { streams } = await ffprobe(
       source,

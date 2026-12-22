@@ -33,22 +33,36 @@ export default (router: Router) => {
       '-c', 'copy',
       '-f', 'mp4',
       '-bsf:a', 'aac_adtstoasc',
-      '-movflags', 'faststart+frag_keyframe+empty_moov',
+      '-movflags', 'frag_keyframe+delay_moov+default_base_moof',
       '-',
     ], {
       stdio: ['ignore', 'pipe', 'inherit'],
     })
 
-    res.setHeader('content-disposition', `attachment; filename="${asset.title}.mp4"`)
+    const filename = `${asset.title}.mp4`
+    const asciiFilename = filename.replace(/[^\x20-\x7E]/g, '_').replace(/["\\]/g, '_')
+    res.setHeader('content-type', 'video/mp4')
+    res.setHeader(
+      'content-disposition',
+      `attachment; filename="${asciiFilename}"; filename*=UTF-8''${encodeURIComponent(filename)}`,
+    )
 
     child.stdout.pipe(res)
 
-    child.on('close', () => {
-      res.end()
+    child.on('error', (err) => {
+      console.error(err)
+      if (!res.headersSent) {
+        res.status(500).end()
+      }
+      else {
+        res.end()
+      }
     })
 
-    req.on('close', () => {
-      child.kill()
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        child.kill()
+      }
     })
   }))
 }

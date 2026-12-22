@@ -34,7 +34,7 @@ export async function encode(
   customAudioFilter: string | null = null,
   ss: string | null = null,
 ) {
-  const path = `${config.root}/var/files/${file}`
+  const path = `${config.paths.source}/${file}`
   const asset = await Asset.findOne({
     file,
     deleted: { $ne: true },
