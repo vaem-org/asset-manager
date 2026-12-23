@@ -16,7 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { mkdir, rename } from 'node:fs/promises'
+import { mkdir, open, rename } from 'node:fs/promises'
 import { dirname } from 'node:path'
 
 import type { FileSchema } from '#~/model/File/index.js'
@@ -27,6 +27,14 @@ export default (schema: FileSchema) => {
     const archiveDir = dirname(archivePath)
     await mkdir(archiveDir, { recursive: true })
     await rename(this.path, archivePath)
+    const now = new Date()
+    const fileHandle = await open(archivePath, 'a')
+    try {
+      await fileHandle.utimes(now, now)
+    }
+    finally {
+      await fileHandle.close()
+    }
     await this.deleteOne({
       middleware: false,
     })
